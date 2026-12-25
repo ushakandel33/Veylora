@@ -1,0 +1,26 @@
+# Modified by usha kandel, 2026
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+results/*
+!results/.gitkeep
+!results/m0-model-smoke.json
+
+.env
+.env.*
+!.env.example
+
+# third-party benchmark assets (docs/PLAN.md B1)
+/external/
+
+# demo recordings (large, local)
+/demo-video/rec/
+/demo-video/out/
+/demo-video/page.new.html
+
+# macOS
+.DS_Store
