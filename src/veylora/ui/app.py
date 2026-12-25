@@ -7,8 +7,10 @@ It listens on 127.0.0.1 only. One run at a time. Needs the `ui` extra (FastAPI, 
 from __future__ import annotations
 
 import threading
+from html import escape
 from pathlib import Path
 from typing import Annotated
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import HTMLResponse, Response
@@ -28,6 +30,38 @@ from veylora.ui.runner import execute, model_problem
 from veylora.ui.session import RunSession, SessionStore
 
 PAGE = (Path(__file__).parent / "page.html").read_text(encoding="utf-8")
+_LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+
+
+def hosted_model_host(settings: Settings) -> str | None:
+    """The other computer that goals are sent to for planning, or None if the model is local."""
+    if not settings.chat_base_url:
+        return None
+    host = urlsplit(settings.chat_base_url).hostname or "an unknown server"
+    return None if host in _LOOPBACK else host
+
+
+def render_page(settings: Settings) -> str:
+    """The page, saying truthfully where the planning model runs."""
+    host = hosted_model_host(settings)
+    if host is None:
+        model_class, model, place, note = "", "Local model", "Runs on this computer", ""
+    else:
+        safe = escape(host)
+        model_class, model, place = " hosted", f"Hosted model: {safe}", "Browser on this computer"
+        note = (
+            f'<span class="hosted-note">Your goal and parts of the page are sent to {safe}. '
+            "Login details and document photos are not.</span>"
+        )
+    return (
+        PAGE.replace("__DEFAULT_URL__", DEFAULT_URL)
+        .replace("__MODEL_CLASS__", model_class)
+        .replace("__MODEL_LABEL__", model)
+        .replace("__PLACE_LABEL__", place)
+        .replace("__HOSTED_NOTE__", note)
+    )
+
+
 DEFAULT_URL = "http://127.0.0.1:8101/services"
 
 
@@ -72,7 +106,7 @@ def create_app(
 
     @app.get("/", response_class=HTMLResponse)
     def index() -> str:
-        return PAGE.replace("__DEFAULT_URL__", DEFAULT_URL)
+        return render_page(cfg)
 
     @app.get("/api/health")
     def health() -> dict[str, str]:

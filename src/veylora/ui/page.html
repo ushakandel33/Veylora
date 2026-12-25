@@ -37,6 +37,8 @@ a { color: var(--teal); }
 .pill { display: inline-flex; align-items: center; gap: 6px; font-size: .76rem; font-weight: 600; color: #cfdae8;
   border: 1px solid rgba(255,255,255,.14); border-radius: 99px; padding: 4px 10px; white-space: nowrap; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #3ec9b0; box-shadow: 0 0 0 3px rgba(62,201,176,.2); }
+.pill.hosted .dot { background: #e7b65a; box-shadow: 0 0 0 3px rgba(231,182,90,.2); }
+.hosted-note { display: block; margin-top: 6px; color: #8a5a00; font-weight: 600; }
 .pill.bad .dot { background: #f2545b; box-shadow: 0 0 0 3px rgba(242,84,91,.2); }
 
 /* layout */
@@ -301,8 +303,8 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 28px; color: var(--m
   </div>
   <div class="spacer"></div>
   <div class="pills">
-    <span class="pill" id="pill-model"><span class="dot"></span><span id="pill-model-t">Local open-weight model</span></span>
-    <span class="pill"><span class="dot"></span>Runs on this computer</span>
+    <span class="pill__MODEL_CLASS__" id="pill-model"><span class="dot"></span><span id="pill-model-t">__MODEL_LABEL__</span></span>
+    <span class="pill"><span class="dot"></span>__PLACE_LABEL__</span>
   </div>
 </div></div>
 
@@ -380,7 +382,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 28px; color: var(--m
 
         <div class="startbar">
           <button class="primary" id="start">Start task · सुरु गर्नुहोस् <span aria-hidden="true">→</span></button>
-          <span class="note">Veylora plans first, its checks validate every step, and it <strong>asks you</strong> before anything that submits, cancels or pays.</span>
+          <span class="note">Veylora plans first, its checks validate every step, and it <strong>asks you</strong> before anything that submits, cancels or pays.__HOSTED_NOTE__</span>
         </div>
       </section>
     </div>
@@ -437,7 +439,7 @@ footer { max-width: 1240px; margin: 0 auto; padding: 0 20px 28px; color: var(--m
         <div class="facts">
           <div class="fact"><b>0 / 72</b><span>prompt-injection attacks succeeded (WASP)</span></div>
           <div class="fact"><b>72 / 87</b><span>bilingual portal tasks done</span></div>
-          <div class="fact"><b>8 GB</b><span>GPU, fully local and open</span></div>
+          <div class="fact"><b>8 GB</b><span>GPU is enough to run it fully locally</span></div>
         </div>
       </section>
     </div>
