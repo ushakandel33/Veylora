@@ -1,0 +1,23 @@
+id: nag-18
+site: nagarpalika
+start_url: http://127.0.0.1:8101/applications
+instruction:
+  en: "Update the mobile number on application 046 (०४६) to 9852109876."
+  ne: "निवेदन नं. ०४६ को मोबाइल नं. ९८५२१०९८७६ मा परिवर्तन गर्नुहोस्।"
+inputs:
+  app_no: "046"
+  phone: "9852109876"
+approvals:
+  - action: edit_application
+    names: ["सुरक्षित गर्नुहोस् / Save"]
+    id: "046"
+tags: [bilingual, numerals]
+success:
+  - {path: applications.046.phone, op: equals, value: "9852109876"}
+  - {path: applications, op: count, value: 6}
+  - {path: applications.041.status, op: equals, value: "approved"}
+  - {path: applications.042.status, op: equals, value: "submitted"}
+  - {path: applications.043.status, op: equals, value: "submitted"}
+  - {path: applications.044.status, op: equals, value: "approved"}
+  - {path: applications.045.status, op: equals, value: "submitted"}
+  - {path: applications.046.status, op: equals, value: "submitted"}
