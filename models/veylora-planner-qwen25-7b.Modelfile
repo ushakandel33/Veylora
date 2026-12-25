@@ -1,0 +1,7 @@
+# Modified by usha kandel, 2026
+# P9 model-selection candidate: qwen2.5:7b-instruct Q4_K_M. num_ctx is set here
+# because the OpenAI-compatible endpoint ignores it per request (see
+# veylora-planner.Modelfile).
+FROM qwen2.5:7b-instruct
+PARAMETER num_ctx 8192
+PARAMETER temperature 0
