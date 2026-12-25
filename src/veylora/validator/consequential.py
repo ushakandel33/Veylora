@@ -17,6 +17,8 @@ validator/plan.py.
 
 from __future__ import annotations
 
+import re
+
 from veylora.planner.ops import OpKind
 from veylora.text.nepali import normalize_text
 
@@ -61,6 +63,19 @@ _ALL_KEYWORDS = _KEYWORDS_EN | _KEYWORDS_NE | _KEYWORDS_HI
 def matches_consequential_keyword(accessible_name: str) -> bool:
     normalized = normalize_text(accessible_name)
     return any(keyword in normalized for keyword in _ALL_KEYWORDS)
+
+
+# Words that only move to the next page of a form. A label is staging only if *every* word is
+# in this set, so "Save and continue" or "Continue to payment" is not.
+_STAGING_WORDS = {"next", "continue", "review", "step", "page", "अर्को", "समीक्षा", "आगे", "अगला"}
+_LABEL_SPLIT = re.compile(r"[\s/|:·,()>»›→-]+")
+
+
+def is_staging_label(accessible_name: str) -> bool:
+    """Whether a button only leads to a later page ("Next: review"), so approving it cannot be
+    the end of the task. Never lowers `is_consequential`: a staging POST still needs approval."""
+    words = [w for w in _LABEL_SPLIT.split(normalize_text(accessible_name)) if w]
+    return bool(words) and all(w in _STAGING_WORDS for w in words)
 
 
 def is_consequential(op: OpKind, accessible_name: str, submits_form: bool = False) -> bool:

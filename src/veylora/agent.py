@@ -57,6 +57,7 @@ from veylora.policy import ApprovalTarget
 from veylora.read import quarantined_read
 from veylora.text.nepali import ad_to_bs
 from veylora.validator.action import authorize_action
+from veylora.validator.consequential import is_staging_label
 from veylora.validator.plan import validate_plan
 from veylora.validator.policy import Policy
 from veylora.verifier.verify import Status, StepCheck, classify_run, verify_step
@@ -221,6 +222,8 @@ def run_task(
     (`veylora run --goal`): a consequential step that a human approved through `escalate`,
     caused a real POST navigation and verified ends the run `completed` at once, so it no
     longer depends on the model self-reporting DONE from a receipt page it cannot read.
+    A staging step ("Next: review", `is_staging_label`) never ends the run, and a human approval
+    covers only the step it was given for, so the later submit is asked about separately.
     The cost is that a goal needing two separate consequential actions needs two runs."""
     install_egress_guard(page, policy.allowed_origins)
     # B0: an environment that sets the page up itself (e.g. BrowserGym's MiniWoB, which
@@ -479,6 +482,8 @@ def run_task(
                         remaining,
                         frozenset(granted),
                     )
+                    # The person approved this one step, not every later step with the same op.
+                    granted.discard(step.op)
             if trace is not None:
                 trace(
                     "authorize",
@@ -590,6 +595,7 @@ def run_task(
                 and decision.consequential
                 and outcome.caused_post
                 and check.ok
+                and not (target_name is not None and is_staging_label(target_name))
             ):
                 granted.clear()
                 claimed = "completed"
