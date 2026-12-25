@@ -171,9 +171,10 @@ On an 8 GB Mac, on 2026-12-25:
 
 - **Automated tests:** the unit tests (625 passing) and the browser tests against the replica portals
   (210 passing).
-- **The web app with a hosted model** (`gpt-oss-20b`), on one example, the residence recommendation
-  form: denying the submit left the ward office's records unchanged, and approving it added exactly
-  one application with the right values.
+- **The web app with a hosted model** (`gpt-oss-20b`), on all four examples on the page (two residence
+  applications, a phone number update and a share application), one or two runs each: denying the
+  last step left the site's records unchanged, and approving it made exactly the requested change.
+  One-time codes and photo to fill were not tested with it.
 - **The web app with the small local model** (`qwen3:4b`): it did not finish any of the three ward
   office examples. Use a larger model.
 
